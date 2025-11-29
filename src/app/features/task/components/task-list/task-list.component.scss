@@ -1,0 +1,8 @@
+.task-list__wrapper {
+  display: flex;
+  gap: 0.8rem;
+
+  @media (max-width: 720px) {
+    flex-direction: column;
+  }
+}
