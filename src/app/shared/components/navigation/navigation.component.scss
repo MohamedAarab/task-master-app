@@ -1,0 +1,29 @@
+@use "../../../../assets/styles/variables";
+
+.navigation__wrapper {
+  background: var(--color-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  border-radius: var(--radius-sm);
+
+  .navigation__list {
+    display: inline-flex;
+    gap: 0.8rem;
+
+    .navigation__list-item, .navigation__list-item a {
+      display: flex;
+    }
+
+    .navigation__list-item a {
+      padding: var(--space-2);
+      font-size: var(--font-size-sm);
+
+      &:hover {
+        background: var(--color-primary);
+        color: var(--color-primary-contrast);
+      }
+
+    }
+  }
+}
