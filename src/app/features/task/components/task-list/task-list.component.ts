@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { TaskDetailComponent } from "../task-detail";
+import { TaskItemComponent } from "../task-item";
 
 @Component({
   selector: 'tma-task-list',
   standalone: true,
   imports: [
-    TaskDetailComponent
+    TaskItemComponent
   ],
   templateUrl: './task-list.component.html',
   styleUrl: './task-list.component.scss'

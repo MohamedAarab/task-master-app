@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'tma-task-detail-page',
+  selector: 'tma-task-item-page',
   standalone: true,
   imports: [],
   templateUrl: './task-detail.page.html',

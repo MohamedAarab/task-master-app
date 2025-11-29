@@ -1,6 +1,6 @@
 @use "../../../../../assets/styles/variables";
 
-.task-detail__wrapper {
+.task-item__wrapper {
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   position: relative;
@@ -11,7 +11,7 @@
   flex-direction: column;
   gap: var(--space-3);
 
-  .task-detail__mark {
+  .task-item__mark {
     border: 1px solid var(--color-border);
     position: absolute;
     top: var(--space-3);
@@ -21,7 +21,7 @@
     accent-color: var(--color-primary);
   }
 
-  .task-detail__header {
+  .task-item__header {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -29,12 +29,12 @@
     gap: var(--space-2);
     padding-right: 2.4rem;
 
-    .task-detail__title {
+    .task-item__title {
       font-size: var(--font-size-md);
       margin: 0;
     }
 
-    .task-detail__status {
+    .task-item__status {
       font-size: var(--font-size-sm);
       font-weight: bold;
       display: flex;
@@ -54,18 +54,18 @@
     }
   }
 
-  .task-detail__content {
+  .task-item__content {
     padding: var(--space-1) 0;
   }
 
-  .task-detail__footer {
+  .task-item__footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--space-2);
 
-    .task-detail__meta {
+    .task-item__meta {
       display: inline-flex;
       flex-direction: row;
       align-items: center;
@@ -85,7 +85,7 @@
       }
     }
 
-    .task-detail__buttons {
+    .task-item__buttons {
       display: inline-flex;
       gap: var(--space-2);
     }
@@ -93,26 +93,26 @@
 }
 
 @media (max-width: 720px) {
-  .task-detail__wrapper {
+  .task-item__wrapper {
     padding: var(--space-3);
     gap: var(--space-2);
     display: flex;
     flex-direction: column;
 
-    .task-detail__header {
+    .task-item__header {
       flex-direction: column;
       align-items: flex-start;
       gap: var(--space-1);
       padding-right: 0;
     }
 
-    .task-detail__footer {
+    .task-item__footer {
       flex-direction: column;
       align-items: flex-start;
       gap: var(--space-2);
     }
 
-    .task-detail__meta {
+    .task-item__meta {
       width: 100%;
       flex-direction: column;
       align-items: flex-start;

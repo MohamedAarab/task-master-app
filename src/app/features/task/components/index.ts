@@ -1,2 +1,2 @@
 export * from './task-list';
-export * from './task-detail';
+export * from './task-item';
