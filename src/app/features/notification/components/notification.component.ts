@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { AsyncPipe, NgIf } from '@angular/common';
 import { NotificationService } from '../services';
 
@@ -7,7 +7,8 @@ import { NotificationService } from '../services';
   standalone: true,
   imports: [AsyncPipe, NgIf],
   templateUrl: './notification.component.html',
-  styleUrls: ['./notification.component.scss']
+  styleUrls: ['./notification.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NotificationComponent {
   private readonly _notificationService = inject(NotificationService);

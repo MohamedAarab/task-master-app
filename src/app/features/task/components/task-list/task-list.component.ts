@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { NgForOf, NgIf } from '@angular/common';
 import { TaskItemComponent } from '../task-item';
 import { TaskFilterModel, TaskModel } from '../../models';
@@ -14,7 +14,8 @@ import { HighlightTaskPipe } from '../../../../shared/pipes';
     HighlightTaskPipe
   ],
   templateUrl: './task-list.component.html',
-  styleUrl: './task-list.component.scss'
+  styleUrl: './task-list.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TaskListComponent {
   @Input() tasks: TaskModel[] | null = [];

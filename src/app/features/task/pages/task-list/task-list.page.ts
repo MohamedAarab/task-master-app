@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AsyncPipe, NgIf } from '@angular/common';
 import { BehaviorSubject, combineLatest, map, startWith, Subscription } from 'rxjs';
@@ -18,7 +18,8 @@ import { NotificationService } from "@task-master-app/features/notification";
     NgIf
   ],
   templateUrl: './task-list.page.html',
-  styleUrl: './task-list.page.scss'
+  styleUrl: './task-list.page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TaskListPage implements OnDestroy {
   private readonly _taskService: TaskService = inject(TaskService);

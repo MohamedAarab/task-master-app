@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, inject, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
 import { TaskFilterModel } from '../../models';
@@ -9,7 +9,8 @@ import { AutofocusDirective } from '../../../../shared/directives';
   standalone: true,
   imports: [ReactiveFormsModule, AutofocusDirective],
   templateUrl: './task-search.component.html',
-  styleUrl: './task-search.component.scss'
+  styleUrl: './task-search.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TaskSearchComponent implements OnInit, OnDestroy {
   @Output() filterChange = new EventEmitter<TaskFilterModel>();

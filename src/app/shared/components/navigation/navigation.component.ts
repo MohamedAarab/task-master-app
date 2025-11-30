@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AsyncPipe, NgIf } from '@angular/common';
 import { AuthenticationService } from "@task-master-app/features/authentication";
@@ -12,7 +12,8 @@ import { AuthenticationService } from "@task-master-app/features/authentication"
     NgIf,
   ],
   templateUrl: './navigation.component.html',
-  styleUrl: './navigation.component.scss'
+  styleUrl: './navigation.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NavigationComponent {
   // Auth state wordt async opgehaald zodat de UI kan wisselen tussen Inloggen/Uitloggen.

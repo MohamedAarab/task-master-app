@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { DatePipe, NgClass, NgIf } from '@angular/common';
 import { TaskModel, TaskPriority } from '../../models';
@@ -8,7 +8,8 @@ import { TaskModel, TaskPriority } from '../../models';
   standalone: true,
   imports: [ReactiveFormsModule, NgClass, NgIf, DatePipe],
   templateUrl: './task-detail.component.html',
-  styleUrl: './task-detail.component.scss'
+  styleUrl: './task-detail.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TaskDetailComponent implements OnChanges {
   @Input() task: TaskModel | null = null;

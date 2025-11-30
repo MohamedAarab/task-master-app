@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavigationComponent } from "./shared/components";
 import { NotificationComponent } from "@task-master-app/features/notification";
@@ -8,7 +8,8 @@ import { NotificationComponent } from "@task-master-app/features/notification";
   standalone: true,
   imports: [RouterOutlet, NavigationComponent, NotificationComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
   title = 'task-master-app';

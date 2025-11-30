@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AsyncPipe, NgIf } from '@angular/common';
 import { Observable, Subscription, switchMap, tap, of, shareReplay, map, concat } from 'rxjs';
@@ -17,7 +17,8 @@ import { NotificationService } from "@task-master-app/features/notification";
     RouterLink,
   ],
   templateUrl: './task-detail.page.html',
-  styleUrl: './task-detail.page.scss'
+  styleUrl: './task-detail.page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TaskDetailPage implements OnDestroy {
   private readonly _taskService: TaskService = inject(TaskService);
