@@ -2,8 +2,18 @@
 
 <tma-task-search (filterChange)="onFilterChange($event)" class="task-list-page__search"/>
 
-<tma-task-list
-  [tasks]="tasks$ | async"
-  [filters]="filters$ | async"
-  (toggle)="onToggle($event)"
-  (view)="onView($event)" />
+<ng-container *ngIf="tasks$ | async as tasks; else taskListLoading">
+  <tma-task-list
+    [tasks]="tasks"
+    [filters]="filters$ | async"
+    (toggle)="onToggle($event)"
+    (view)="onView($event)" />
+</ng-container>
+
+<ng-template #taskListLoading>
+  <div class="task-list-page__skeleton">
+    <div class="task-list-page__skeleton-item"></div>
+    <div class="task-list-page__skeleton-item"></div>
+    <div class="task-list-page__skeleton-item"></div>
+  </div>
+</ng-template>

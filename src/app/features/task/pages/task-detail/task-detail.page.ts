@@ -1,7 +1,7 @@
 import { Component, inject, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AsyncPipe, NgIf } from '@angular/common';
-import { map, Subscription, switchMap, tap } from 'rxjs';
+import { Observable, Subscription, switchMap, tap, of, shareReplay, map, concat } from 'rxjs';
 import { TaskDetailComponent } from '../../components/task-detail/task-detail.component';
 import { TaskService } from '../../services';
 import { TaskModel } from "../../models";
@@ -24,11 +24,16 @@ export class TaskDetailPage implements OnDestroy {
   private readonly _router: Router = inject(Router);
   private readonly _subscriptions: Subscription = new Subscription();
 
-  readonly task$ = this._route.paramMap.pipe(
-    map(params => params.get('id')),
-    tap(id => this._ensureSelection(id)),
-    switchMap(id => (id ? this._taskService.taskById$(id) : this._taskService.selectedTask$)),
+  private readonly _taskStream$ = this._route.paramMap.pipe(
+    switchMap(params => this._resolveTaskStream(params.get('id'))),
     tap(task => task && this._taskService.selectTask(task.id)),
+    shareReplay(1)
+  );
+
+  readonly task$ = this._taskStream$;
+  readonly loading$ = concat(
+    of(true),
+    this._taskStream$.pipe(map(() => false))
   );
 
   onToggle(taskId: string): void {
@@ -43,36 +48,39 @@ export class TaskDetailPage implements OnDestroy {
     )
   }
 
-  private _ensureSelection(id: string | null): void {
+  private _resolveTaskStream(id: string | null): Observable<TaskModel | null> {
     if (!id) {
       const first = this._taskService.getFirstTask();
       if (first) {
         this._taskService.selectTask(first.id);
         this._router.navigate(['taken', first.id], { replaceUrl: true });
+        return this._taskService.taskById$(first.id);
       }
-      return;
+      return of(null);
     }
 
     if (id === 'new') {
-      const upsertTaskSub = this._taskService.upsertTask({
+      return this._taskService.upsertTask({
         title: 'Nieuwe taak',
         description: '',
         priority: 'medium',
         dueDate: new Date().toISOString(),
         createdAt: new Date().toISOString(),
         completed: false,
-      }).subscribe(fresh => {
-        this._taskService.selectTask(fresh.id);
-        this._router.navigate(['taken', fresh.id], { replaceUrl: true });
-      });
-      this._subscriptions.add(upsertTaskSub);
-      return;
+      }).pipe(
+        tap(fresh => {
+          this._taskService.selectTask(fresh.id);
+          this._router.navigate(['taken', fresh.id], { replaceUrl: true });
+        }),
+        switchMap(fresh => this._taskService.taskById$(fresh.id))
+      );
     }
 
     this._taskService.selectTask(id);
+    return this._taskService.taskById$(id);
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this._subscriptions.unsubscribe();
   }
 }

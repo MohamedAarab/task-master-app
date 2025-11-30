@@ -1,7 +1,7 @@
 import { Component, inject, OnDestroy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { AsyncPipe } from '@angular/common';
-import { BehaviorSubject, combineLatest, map, Subscription } from 'rxjs';
+import { AsyncPipe, NgIf } from '@angular/common';
+import { BehaviorSubject, combineLatest, map, startWith, Subscription } from 'rxjs';
 import { TaskListComponent, TaskSearchComponent } from '../../components';
 import { TaskService } from '../../services';
 import { TaskFilterModel } from '../../models';
@@ -13,7 +13,8 @@ import { TaskFilterModel } from '../../models';
     TaskListComponent,
     TaskSearchComponent,
     RouterLink,
-    AsyncPipe
+    AsyncPipe,
+    NgIf
   ],
   templateUrl: './task-list.page.html',
   styleUrl: './task-list.page.scss'
@@ -51,7 +52,8 @@ export class TaskListPage implements OnDestroy {
 
         return queryMatch && statusMatch && priorityMatch && deadlineMatch;
       })
-    )
+    ),
+    startWith(null)
   );
 
   onToggle(taskId: string): void {

@@ -10,3 +10,27 @@
   display: block;
   margin-bottom: var(--space-4);
 }
+
+.task-list-page__skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-2);
+}
+
+.task-list-page__skeleton-item {
+  height: 11rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.6) 0%,
+    rgba(226, 232, 240, 1) 50%,
+    rgba(226, 232, 240, 0.6) 100%
+  );
+  animation: task-list-shimmer 1.4s ease-in-out infinite;
+  background-size: 400px 100%;
+}
+
+@keyframes task-list-shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}

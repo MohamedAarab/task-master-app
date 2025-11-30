@@ -1,14 +1,29 @@
-<ng-container *ngIf="task$ | async as task; else noTask">
-  <tma-task-detail
-    class="task-detail-page__detail"
-    [task]="task"
-    (toggle)="onToggle($event)"
-    (save)="onSave($event)" />
+<ng-container *ngIf="(loading$ | async) !== false; else detailContent">
+  <div class="task-detail-page__skeleton">
+    <div class="task-detail-page__skeleton-title"></div>
+    <div class="task-detail-page__skeleton-line"></div>
+    <div class="task-detail-page__skeleton-line short"></div>
+    <div class="task-detail-page__skeleton-line"></div>
+  </div>
 </ng-container>
 
-<ng-template #noTask>
-  <div class="task-detail-page__empty">Geen taak gevonden.</div>
+<ng-template #detailContent>
+  <ng-container *ngIf="task$ | async as task; else noTaskGate">
+    <tma-task-detail
+      class="task-detail-page__detail"
+      [task]="task"
+      (toggle)="onToggle($event)"
+      (save)="onSave($event)" />
+  </ng-container>
 </ng-template>
+
+<ng-template #noTaskGate>
+  <ng-container *ngIf="!(loading$ | async); else hideNoTask">
+    <div class="task-detail-page__empty">Geen taak gevonden.</div>
+  </ng-container>
+</ng-template>
+
+<ng-template #hideNoTask></ng-template>
 
 <div class="task-detail-page__actions">
   <a routerLink="/taken">← Terug naar overzicht</a>

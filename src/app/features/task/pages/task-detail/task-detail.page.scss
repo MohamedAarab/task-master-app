@@ -16,3 +16,42 @@
   border-radius: var(--radius-sm);
   color: var(--color-muted);
 }
+
+.task-detail-page__skeleton {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.task-detail-page__skeleton-title,
+.task-detail-page__skeleton-line {
+  height: 1rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.6) 0%,
+    rgba(226, 232, 240, 1) 50%,
+    rgba(226, 232, 240, 0.6) 100%
+  );
+  animation: task-detail-shimmer 1.4s ease-in-out infinite;
+  background-size: 400px 100%;
+}
+
+.task-detail-page__skeleton-title {
+  width: 60%;
+  height: 1.2rem;
+}
+
+.task-detail-page__skeleton-line.short {
+  width: 40%;
+}
+
+@keyframes task-detail-shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
