@@ -25,7 +25,8 @@
     ],
     "paths": {
       "@task-master-app/features/task": ["src/app/features/task"],
-      "@task-master-app/features/authentication": ["src/app/features/authentication"]
+      "@task-master-app/features/authentication": ["src/app/features/authentication"],
+      "@task-master-app/features/notification": ["src/app/features/notification"]
     }
   },
   "angularCompilerOptions": {

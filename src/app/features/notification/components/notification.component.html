@@ -1,0 +1,5 @@
+<div *ngIf="message$ | async as msg" class="notification"
+     [class.notification--success]="msg.type === 'success'"
+     [class.notification--danger]="msg.type === 'danger'">
+  {{ msg.text }}
+</div>

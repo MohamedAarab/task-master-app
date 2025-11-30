@@ -52,6 +52,7 @@
           {{ form.value.completed ? 'Markeer als open' : 'Markeer als afgerond' }}
         </button>
         <button type="submit" [disabled]="form.invalid">Opslaan</button>
+        <button type="button" class="task-detail__delete" (click)="onDelete()">Verwijderen</button>
       </div>
     </div>
   </form>

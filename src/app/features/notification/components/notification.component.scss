@@ -1,0 +1,20 @@
+.notification {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  z-index: 1000;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.notification--success {
+  background: var(--color-success);
+}
+
+.notification--danger {
+  background: var(--color-danger);
+}

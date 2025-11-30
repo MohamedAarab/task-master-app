@@ -5,6 +5,7 @@ import { BehaviorSubject, combineLatest, map, startWith, Subscription } from 'rx
 import { TaskListComponent, TaskSearchComponent } from '../../components';
 import { TaskService } from '../../services';
 import { TaskFilterModel } from '../../models';
+import { NotificationService } from "@task-master-app/features/notification";
 
 @Component({
   selector: 'tma-task-list-page',
@@ -22,6 +23,7 @@ import { TaskFilterModel } from '../../models';
 export class TaskListPage implements OnDestroy {
   private readonly _taskService: TaskService = inject(TaskService);
   private readonly _router: Router = inject(Router);
+  private readonly _notificationService = inject(NotificationService);
   private readonly _subscriptions: Subscription = new Subscription();
 
   // Houdt de actieve filters bij via een BehaviorSubject zodat we altijd een actuele waarde hebben.
@@ -61,7 +63,9 @@ export class TaskListPage implements OnDestroy {
   // Toggle completion via service (async fake API), unsubscribe bij destroy.
   onToggle(taskId: string): void {
     this._subscriptions.add(
-      this._taskService.toggleCompleted(taskId).subscribe()
+      this._taskService.toggleCompleted(taskId).subscribe(() => {
+        this._notificationService.show('Taakstatus bijgewerkt', 'info');
+      })
     );
   }
 

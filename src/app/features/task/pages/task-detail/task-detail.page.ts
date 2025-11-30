@@ -5,6 +5,7 @@ import { Observable, Subscription, switchMap, tap, of, shareReplay, map, concat 
 import { TaskDetailComponent } from '../../components/task-detail/task-detail.component';
 import { TaskService } from '../../services';
 import { TaskModel } from "../../models";
+import { NotificationService } from "@task-master-app/features/notification";
 
 @Component({
   selector: 'tma-task-item-page',
@@ -22,6 +23,7 @@ export class TaskDetailPage implements OnDestroy {
   private readonly _taskService: TaskService = inject(TaskService);
   private readonly _route: ActivatedRoute = inject(ActivatedRoute);
   private readonly _router: Router = inject(Router);
+  private readonly _notificationService = inject(NotificationService);
   private readonly _subscriptions: Subscription = new Subscription();
 
   private readonly _taskStream$ = this._route.paramMap.pipe(
@@ -41,15 +43,30 @@ export class TaskDetailPage implements OnDestroy {
   onToggle(taskId: string): void {
     // Bij toggles de async call opslaan in subscriptions voor cleanup.
     this._subscriptions.add(
-      this._taskService.toggleCompleted(taskId).subscribe()
+      this._taskService.toggleCompleted(taskId).subscribe(() => {
+        this._notificationService.show('Taakstatus bijgewerkt', 'info');
+      })
     );
   }
 
   onSave(task: TaskModel): void {
     // Bewaart wijzigingen via fake API en ruimt subscriptions op bij destroy.
     this._subscriptions.add(
-      this._taskService.updateTask(task.id, task).subscribe()
+      this._taskService.updateTask(task.id, task).subscribe(() => {
+        this._notificationService.show('Taak opgeslagen', 'success');
+      })
     )
+  }
+
+  onDelete(taskId: string): void {
+    // Verwijdert taak en navigeert terug naar de lijst.
+    this._subscriptions.add(
+      this._taskService.deleteTask(taskId).subscribe(() => {
+        this._taskService.selectTask(null);
+        this._router.navigate(['/taken']);
+        this._notificationService.show('Taak verwijderd', 'danger');
+      })
+    );
   }
 
   private _resolveTaskStream(id: string | null): Observable<TaskModel | null> {

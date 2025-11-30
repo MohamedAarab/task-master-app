@@ -14,6 +14,7 @@ export class TaskDetailComponent implements OnChanges {
   @Input() task: TaskModel | null = null;
   @Output() save = new EventEmitter<TaskModel>();
   @Output() toggle = new EventEmitter<string>();
+  @Output() remove = new EventEmitter<string>();
 
   private readonly _formBuilder: FormBuilder = inject(FormBuilder);
 
@@ -65,6 +66,13 @@ export class TaskDetailComponent implements OnChanges {
       dueDate,
       completed,
     });
+  }
+
+  onDelete(): void {
+    if (!this.task) {
+      return;
+    }
+    this.remove.emit(this.task.id);
   }
 
   private _normalizeDate(date: string): string {
