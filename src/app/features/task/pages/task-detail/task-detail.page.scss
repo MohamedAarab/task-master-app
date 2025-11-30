@@ -1,0 +1,11 @@
+@use "../../../../../assets/styles/variables";
+
+.task-detail-page__detail {
+  display: block;
+  margin-bottom: var(--space-3);
+}
+
+.task-detail-page__actions {
+  display: flex;
+  gap: var(--space-1);
+}
