@@ -7,7 +7,12 @@
       <a routerLink="taken">Taken</a>
     </li>
     <li class="navigation__list-item">
-      <a routerLink="taken">Inloggen</a>
+      <ng-container *ngIf="isAuthenticated$ | async; else loginLink">
+        <a href="#" (click)="logout($event)">Uitloggen</a>
+      </ng-container>
+      <ng-template #loginLink>
+        <a routerLink="/login">Inloggen</a>
+      </ng-template>
     </li>
   </ul>
 </div>

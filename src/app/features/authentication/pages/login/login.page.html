@@ -1,0 +1,18 @@
+<div class="login__wrapper">
+  <h1>Inloggen</h1>
+  <p>Gebruik gebruikersnaam <strong>Test</strong> en wachtwoord <strong>Test</strong> om in te loggen.</p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>
+      <span>Gebruikersnaam</span>
+      <input type="text" formControlName="username" />
+    </label>
+    <label>
+      <span>Wachtwoord</span>
+      <input type="password" formControlName="password" />
+    </label>
+    <button type="submit" [disabled]="form.invalid">Inloggen</button>
+  </form>
+
+  <p class="login__hint"><a routerLink="/taken">Terug naar taken</a></p>
+</div>
