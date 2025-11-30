@@ -1,6 +1,16 @@
-<div class="task-list__wrapper">
-  <tma-task-item class="task-list__item" />
-  <tma-task-item class="task-list__item" />
-  <tma-task-item class="task-list__item" />
-</div>
+<ng-container *ngIf="tasks?.length; else emptyList">
+  <div class="task-list__wrapper">
+    <tma-task-item
+      *ngFor="let task of tasks; trackBy: trackById"
+      class="task-list__item"
+      [task]="task"
+      (toggle)="onToggle($event)"
+      (view)="onView($event)">
+    </tma-task-item>
+  </div>
+</ng-container>
+
+<ng-template #emptyList>
+  <div class="task-list__empty">Geen taken gevonden.</div>
+</ng-template>
 

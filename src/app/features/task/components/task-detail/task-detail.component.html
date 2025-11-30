@@ -1,16 +1,62 @@
-<div class="task-detail__wrapper">
-  <div class="task-detail__header">
-    <h2>Titel</h2>
-    <div class="task-detail__status task-detail__status--done">
-      Afgerond
+<ng-container *ngIf="task as taskData; else noTask">
+  <form class="task-detail__wrapper" [formGroup]="form" (ngSubmit)="onSave()">
+    <input
+      type="checkbox"
+      class="task-detail__mark"
+      [checked]="form.value.completed"
+      (change)="onToggle()"
+      aria-label="Taak markeren als afgerond"
+    />
+    <div class="task-detail__header">
+        <h3 class="task-detail__title">{{ form.value.title || taskData.title }}</h3>
+        <span
+          class="task-detail__status"
+          [ngClass]="form.value.completed ? 'task-detail__status--done' : 'task-detail__status--not-done'">
+          {{ form.value.completed ? 'Afgerond' : 'Open' }}
+        </span>
     </div>
-  </div>
-  <div class="task-detail__meta">
-    <span>Prioriteit: Hoog</span>
-    <span>Deadline: 29-11-2025</span>
-    <span>Gecreeerd: 29-11-2025</span>
-  </div>
-  <div class="task-detail__content">
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dolor diam, dignissim et ante a, dapibus sodales sem. Sed tristique nisl finibus felis scelerisque semper.</p>
-  </div>
-</div>
+    <div class="task-detail__content">
+      <label class="task-detail__field">
+        <span>Titel</span>
+        <input type="text" formControlName="title" />
+      </label>
+
+      <label class="task-detail__field">
+        <span>Omschrijving</span>
+        <textarea rows="4" formControlName="description"></textarea>
+      </label>
+
+      <div class="task-detail__grid">
+        <label class="task-detail__field">
+          <span>Prioriteit</span>
+          <select formControlName="priority">
+            <option value="low">Laag</option>
+            <option value="medium">Middel</option>
+            <option value="high">Hoog</option>
+          </select>
+        </label>
+
+        <label class="task-detail__field">
+          <span>Deadline</span>
+          <input type="date" formControlName="dueDate" />
+        </label>
+      </div>
+    </div>
+    <div class="task-detail__footer">
+      <div class="task-detail__meta">
+        <span>Deadline: {{ form.value.dueDate | date:'dd-MM-yyyy' }}</span>
+        <span>Gecreëerd: {{ taskData.createdAt | date:'dd-MM-yyyy' }}</span>
+      </div>
+      <div class="task-detail__buttons">
+        <button type="button" (click)="onToggle()">
+          {{ form.value.completed ? 'Markeer als open' : 'Markeer als afgerond' }}
+        </button>
+        <button type="submit" [disabled]="form.invalid">Opslaan</button>
+      </div>
+    </div>
+  </form>
+</ng-container>
+
+<ng-template #noTask>
+  <div class="task-detail__empty">Geen taak gevonden.</div>
+</ng-template>

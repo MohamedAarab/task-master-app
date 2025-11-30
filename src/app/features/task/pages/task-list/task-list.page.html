@@ -1,2 +1,5 @@
-<a class="task-list-page__new-task" routerLink="new">+ Nieuwe taak</a>
-<tma-task-list />
+<a class="task-list-page__new-task" routerLink="/taken/new">+ Nieuwe taak</a>
+<tma-task-list
+  [tasks]="tasks$ | async"
+  (toggle)="onToggle($event)"
+  (view)="onView($event)" />

@@ -1,12 +1,73 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { DatePipe, NgClass, NgIf } from '@angular/common';
+import { TaskModel, TaskPriority } from '../../models';
 
 @Component({
   selector: 'tma-task-detail',
   standalone: true,
-  imports: [],
+  imports: [ReactiveFormsModule, NgClass, NgIf, DatePipe],
   templateUrl: './task-detail.component.html',
   styleUrl: './task-detail.component.scss'
 })
-export class TaskDetailComponent {
+export class TaskDetailComponent implements OnChanges {
+  @Input() task: TaskModel | null = null;
+  @Output() save = new EventEmitter<TaskModel>();
+  @Output() toggle = new EventEmitter<string>();
 
+  private readonly _formBuilder: FormBuilder = inject(FormBuilder);
+
+  readonly form = this._formBuilder.nonNullable.group({
+    title: this._formBuilder.nonNullable.control<string>('', {
+      validators: [Validators.required, Validators.minLength(3)],
+    }),
+    description: this._formBuilder.nonNullable.control<string>(''),
+    priority: this._formBuilder.nonNullable.control<TaskPriority>('medium'),
+    dueDate: this._formBuilder.nonNullable.control<string>(''),
+    completed: this._formBuilder.nonNullable.control<boolean>(false),
+  });
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['task'] && this.task) {
+      this.form.reset({
+        title: this.task.title,
+        description: this.task.description,
+        priority: this.task.priority,
+        dueDate: this._normalizeDate(this.task.dueDate),
+        completed: this.task.completed,
+      });
+    }
+  }
+
+  onToggle(): void {
+    if (!this.task) {
+      return;
+    }
+    this.form.patchValue({ completed: !this.form.value.completed });
+    this.toggle.emit(this.task.id);
+  }
+
+  onSave(): void {
+    if (!this.task || this.form.invalid) {
+      return;
+    }
+
+    const { title, description, priority, dueDate, completed } = this.form.getRawValue();
+    this.save.emit({
+      ...this.task,
+      title,
+      description,
+      priority,
+      dueDate,
+      completed,
+    });
+  }
+
+  private _normalizeDate(date: string): string {
+    const parsed = new Date(date);
+    if (Number.isNaN(parsed.getTime())) {
+      return '';
+    }
+    return parsed.toISOString().split('T')[0];
+  }
 }

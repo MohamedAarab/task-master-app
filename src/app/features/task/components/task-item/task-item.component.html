@@ -1,20 +1,32 @@
-<div class="task-item__wrapper">
-  <input type="checkbox" class="task-item__mark" />
-  <div class="task-item__header">
-      <h2 class="task-item__title">Titel</h2>
-      <span class="task-item__status task-item__status--done">Afgerond</span>
-  </div>
-  <div class="task-item__content">
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dolor diam, dignissim et ante a, dapibus sodales sem. Sed tristique nisl finibus felis scelerisque semper.</p>
-  </div>
-  <div class="task-item__footer">
-    <div class="task-item__buttons">
-      <button type="button">Details</button>
+<ng-container *ngIf="task as taskData">
+  <div class="task-item__wrapper" [class.task-item__wrapper--done]="taskData.completed">
+    <input
+      type="checkbox"
+      class="task-item__mark"
+      [checked]="taskData.completed"
+      (change)="onToggle()"
+      aria-label="Taak markeren als afgerond"
+    />
+    <div class="task-item__header">
+        <h3 class="task-item__title">{{ taskData.title }}</h3>
+        <span
+          class="task-item__status"
+          [ngClass]="taskData.completed ? 'task-item__status--done' : 'task-item__status--not-done'">
+          {{ taskData.completed ? 'Afgerond' : 'Open' }}
+        </span>
     </div>
-    <div class="task-item__meta">
-      <span>Prioriteit: Hoog</span>
-      <span>Deadline: 29-11-2025</span>
-      <span>Gecreeerd: 29-11-2025</span>
+    <div class="task-item__content">
+      <p class="task-item__description">{{ taskData.description }}</p>
+    </div>
+    <div class="task-item__footer">
+      <div class="task-item__buttons">
+        <button type="button" (click)="onView()">Details</button>
+      </div>
+      <div class="task-item__meta">
+        <span>Prioriteit: {{ taskData.priority }}</span>
+        <span>Deadline: {{ taskData.dueDate | date:'dd-MM-yyyy' }}</span>
+        <span>Gecreëerd: {{ taskData.createdAt | date:'dd-MM-yyyy' }}</span>
+      </div>
     </div>
   </div>
-</div>
+</ng-container>
