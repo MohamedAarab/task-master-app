@@ -15,11 +15,13 @@ import { AuthenticationService } from "@task-master-app/features/authentication"
   styleUrl: './navigation.component.scss'
 })
 export class NavigationComponent {
+  // Auth state wordt async opgehaald zodat de UI kan wisselen tussen Inloggen/Uitloggen.
   private readonly _authenticationService = inject(AuthenticationService);
   private readonly _router = inject(Router);
 
   readonly isAuthenticated$ = this._authenticationService.isAuthenticated$;
 
+  // Uitloggen houdt de sessie schoon en stuurt terug naar de lijst.
   logout(event: Event): void {
     event.preventDefault();
     this._authenticationService.logout();

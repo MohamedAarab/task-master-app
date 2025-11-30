@@ -16,6 +16,7 @@ export class TaskSearchComponent implements OnInit, OnDestroy {
 
   private readonly _formBuilder: FormBuilder = inject(FormBuilder);
 
+  // Form model voor zoekopdracht + filters; defaults tonen alle taken.
   readonly form = this._formBuilder.nonNullable.group({
     query: [''],
     status: ['all'],
@@ -26,10 +27,12 @@ export class TaskSearchComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
 
   ngOnInit(): void {
+    // Push elke wijziging door naar de parent zodat filteren reactief blijft.
     this.form.valueChanges
       .pipe(takeUntil(this.destroy$))
       .subscribe(values => this.filterChange.emit(values as TaskFilterModel));
 
+    // Initiale emit zodat er direct gefilterd kan worden.
     this.filterChange.emit(this.form.getRawValue() as TaskFilterModel);
   }
 
@@ -39,6 +42,7 @@ export class TaskSearchComponent implements OnInit, OnDestroy {
   }
 
   resetFilters(): void {
+    // Terug naar defaults om de volledige lijst te tonen.
     this.form.reset({
       query: '',
       status: 'all',

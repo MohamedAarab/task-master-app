@@ -25,24 +25,28 @@ export class TaskDetailPage implements OnDestroy {
   private readonly _subscriptions: Subscription = new Subscription();
 
   private readonly _taskStream$ = this._route.paramMap.pipe(
+    // Reageer op route-id, laad taak (of maak er een) en deel de stream met meerdere subscribers.
     switchMap(params => this._resolveTaskStream(params.get('id'))),
     tap(task => task && this._taskService.selectTask(task.id)),
     shareReplay(1)
   );
 
   readonly task$ = this._taskStream$;
+  // Loading is true tot de eerste task-emissie binnenkomt.
   readonly loading$ = concat(
     of(true),
     this._taskStream$.pipe(map(() => false))
   );
 
   onToggle(taskId: string): void {
+    // Bij toggles de async call opslaan in subscriptions voor cleanup.
     this._subscriptions.add(
       this._taskService.toggleCompleted(taskId).subscribe()
     );
   }
 
   onSave(task: TaskModel): void {
+    // Bewaart wijzigingen via fake API en ruimt subscriptions op bij destroy.
     this._subscriptions.add(
       this._taskService.updateTask(task.id, task).subscribe()
     )

@@ -7,6 +7,7 @@ import { TaskModel } from '../models';
   providedIn: 'root',
 })
 export class FakeApiService {
+  // Gedraagt zich als een mini-backend met in-memory data + latency simulatie.
   private readonly _tasksSubject = new BehaviorSubject<TaskModel[]>(this._seedTasks());
   private readonly _latencyMs = 120;
 

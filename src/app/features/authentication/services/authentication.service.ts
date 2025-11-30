@@ -3,6 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AuthenticationService {
+  // Houdt de sessiestatus enkel in-memory.
   private readonly _isAuthenticated$ = new BehaviorSubject<boolean>(false);
 
   readonly isAuthenticated$: Observable<boolean> = this._isAuthenticated$.asObservable();

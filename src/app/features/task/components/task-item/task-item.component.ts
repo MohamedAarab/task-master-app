@@ -15,6 +15,7 @@ export class TaskItemComponent {
   @Output() toggle = new EventEmitter<string>();
   @Output() view = new EventEmitter<string>();
 
+  // Checkbox toggelt completion-status naar parent.
   onToggle(): void {
     if (!this.task) {
       return;
@@ -22,6 +23,7 @@ export class TaskItemComponent {
     this.toggle.emit(this.task.id);
   }
 
+  // "Details" bubblet de id omhoog zodat router-navigatie elders plaatsvindt.
   onView(): void {
     if (!this.task) {
       return;

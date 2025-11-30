@@ -17,6 +17,7 @@ export class TaskDetailComponent implements OnChanges {
 
   private readonly _formBuilder: FormBuilder = inject(FormBuilder);
 
+  // Reactive form zodat inputs en view synchroon blijven met het geselecteerde task-detail.
   readonly form = this._formBuilder.nonNullable.group({
     title: this._formBuilder.nonNullable.control<string>('', {
       validators: [Validators.required, Validators.minLength(3)],
@@ -28,6 +29,7 @@ export class TaskDetailComponent implements OnChanges {
   });
 
   ngOnChanges(changes: SimpleChanges): void {
+    // Wanneer een nieuwe taak binnenkomt, de form terugzetten met de huidige waarden.
     if (changes['task'] && this.task) {
       this.form.reset({
         title: this.task.title,
@@ -43,6 +45,7 @@ export class TaskDetailComponent implements OnChanges {
     if (!this.task) {
       return;
     }
+    // Form status bijwerken zodat UI en emit overeenkomen.
     this.form.patchValue({ completed: !this.form.value.completed });
     this.toggle.emit(this.task.id);
   }
@@ -52,6 +55,7 @@ export class TaskDetailComponent implements OnChanges {
       return;
     }
 
+    // Emit de samengevoegde data zodat de parent kan opslaan.
     const { title, description, priority, dueDate, completed } = this.form.getRawValue();
     this.save.emit({
       ...this.task,
@@ -64,6 +68,7 @@ export class TaskDetailComponent implements OnChanges {
   }
 
   private _normalizeDate(date: string): string {
+    // Zorgt dat de date-input een YYYY-MM-DD waarde krijgt.
     const parsed = new Date(date);
     if (Number.isNaN(parsed.getTime())) {
       return '';

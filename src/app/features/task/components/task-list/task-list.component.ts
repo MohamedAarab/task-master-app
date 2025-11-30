@@ -22,10 +22,12 @@ export class TaskListComponent {
   @Output() toggle = new EventEmitter<string>();
   @Output() view = new EventEmitter<string>();
 
+  // Gebruik trackBy voor minder DOM-churn bij updates.
   trackById(_: number, task: TaskModel): string {
     return task.id;
   }
 
+  // Bubble events naar de page zodat state/route daar afgehandeld worden.
   onToggle(taskId: string): void {
     this.toggle.emit(taskId);
   }

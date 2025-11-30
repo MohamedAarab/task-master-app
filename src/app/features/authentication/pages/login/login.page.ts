@@ -15,11 +15,13 @@ export class LoginPage {
   private readonly _router: Router = inject(Router);
   private readonly _formBuilder: FormBuilder = inject(FormBuilder);
 
+  // Voor-ingevulde demo credentials maken testen snel.
   readonly form = this._formBuilder.group({
     username: ['Test', Validators.required],
     password: ['Test', Validators.required],
   });
 
+  // Simpele in-memory login, daarna door naar de takenlijst.
   onSubmit(): void {
     const { username, password } = this.form.value;
     if (this._authenticationService.login(username ?? '', password ?? '')) {

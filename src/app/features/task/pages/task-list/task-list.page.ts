@@ -24,6 +24,7 @@ export class TaskListPage implements OnDestroy {
   private readonly _router: Router = inject(Router);
   private readonly _subscriptions: Subscription = new Subscription();
 
+  // Houdt de actieve filters bij via een BehaviorSubject zodat we altijd een actuele waarde hebben.
   private readonly _filter$ = new BehaviorSubject<TaskFilterModel>({
     query: '',
     status: 'all',
@@ -33,6 +34,7 @@ export class TaskListPage implements OnDestroy {
 
   readonly filters$ = this._filter$.asObservable();
 
+  // Combineer taken + filters; startWith(null) triggert skeleton tot data arriveert.
   readonly tasks$ = combineLatest([this._taskService.tasks$, this._filter$]).pipe(
     map(([tasks, filter]) =>
       tasks.filter(task => {
@@ -56,17 +58,20 @@ export class TaskListPage implements OnDestroy {
     startWith(null)
   );
 
+  // Toggle completion via service (async fake API), unsubscribe bij destroy.
   onToggle(taskId: string): void {
     this._subscriptions.add(
       this._taskService.toggleCompleted(taskId).subscribe()
     );
   }
 
+  // Navigatie naar detail; guard vraagt login indien nodig.
   onView(taskId: string): void {
     this._taskService.selectTask(taskId);
     this._router.navigate(['/taken', taskId]);
   }
 
+  // Ontvang nieuwe filters uit zoekcomponent.
   onFilterChange(filter: TaskFilterModel): void {
     this._filter$.next(filter);
   }

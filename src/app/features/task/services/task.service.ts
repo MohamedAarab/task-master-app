@@ -9,15 +9,13 @@ import { FakeApiService } from './fake-api.service';
 export class TaskService {
   private readonly _api = inject(FakeApiService);
 
+  // Houdt enkel de huidige selectie bij; data zelf komt altijd uit de fake API.
   private readonly _selectedTaskIdSubject = new BehaviorSubject<string | null>(null);
   readonly selectedTaskId$ = this._selectedTaskIdSubject.asObservable();
 
+  // Live lijst uit de fake API (met kleine latency om een echte call te simuleren).
   readonly tasks$ = this._api.getTasks();
 
-  readonly selectedTask$: Observable<TaskModel | null> = combineLatest([
-    this.tasks$,
-    this.selectedTaskId$,
-  ]).pipe(map(([tasks, id]) => tasks.find(task => task.id === id) ?? null));
 
   selectTask(taskId: string | null): void {
     this._selectedTaskIdSubject.next(taskId);
@@ -38,6 +36,7 @@ export class TaskService {
         map(updated => (updated ?? (task as TaskModel)))
       );
     }
+    // Geen id? Nieuwe taak aanmaken via fake API.
     return this._api.createTask(task);
   }
 
