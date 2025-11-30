@@ -23,3 +23,4 @@ TaskMasterApp is een demo-project met een eenvoudige takenlijst, detailweergave 
 2. Start dev server: `npm start` of `ng serve`
 3. Navigeer naar `http://localhost:4200/taken` voor de lijst. Klik “Details” → wordt doorgestuurd naar login indien niet ingelogd.
 4. Login met **Test / Test** om de taakdetails te zien.
+5. Tests draaien: `ng test` (of `ng test --watch=false` voor eenmalig draaien).
