@@ -1,14 +1,17 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
-import { TaskListComponent } from '../../components';
-import { TaskService } from '../../services/task.service';
+import { BehaviorSubject, combineLatest, map } from 'rxjs';
+import { TaskListComponent, TaskSearchComponent } from '../../components';
+import { TaskService } from '../../services';
+import { TaskFilterModel } from '../../models';
 
 @Component({
   selector: 'tma-task-list-page',
   standalone: true,
   imports: [
     TaskListComponent,
+    TaskSearchComponent,
     RouterLink,
     AsyncPipe
   ],
@@ -19,7 +22,36 @@ export class TaskListPage {
   private readonly _taskService: TaskService = inject(TaskService);
   private readonly _router: Router = inject(Router);
 
-  readonly tasks$ = this._taskService.tasks$;
+  private readonly _filter$ = new BehaviorSubject<TaskFilterModel>({
+    query: '',
+    status: 'all',
+    priority: 'all',
+    dueBefore: '',
+  });
+
+  readonly filters$ = this._filter$.asObservable();
+
+  readonly tasks$ = combineLatest([this._taskService.tasks$, this._filter$]).pipe(
+    map(([tasks, filter]) =>
+      tasks.filter(task => {
+        const queryMatch = filter.query
+          ? (task.title + task.description).toLowerCase().includes(filter.query.toLowerCase())
+          : true;
+
+        const statusMatch =
+          filter.status === 'all' ||
+          (filter.status === 'completed' ? task.completed : !task.completed);
+
+        const priorityMatch = filter.priority === 'all' || task.priority === filter.priority;
+
+        const deadlineMatch = filter.dueBefore
+          ? new Date(task.dueDate).getTime() <= new Date(filter.dueBefore).getTime()
+          : true;
+
+        return queryMatch && statusMatch && priorityMatch && deadlineMatch;
+      })
+    )
+  );
 
   onToggle(taskId: string): void {
     this._taskService.toggleCompleted(taskId);
@@ -28,5 +60,9 @@ export class TaskListPage {
   onView(taskId: string): void {
     this._taskService.selectTask(taskId);
     this._router.navigate(['/taken', taskId]);
+  }
+
+  onFilterChange(filter: TaskFilterModel): void {
+    this._filter$.next(filter);
   }
 }

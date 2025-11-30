@@ -1,0 +1,40 @@
+<form class="task-search__wrapper" [formGroup]="form">
+  <div class="task-search__row">
+    <label class="task-search__field">
+      <span>Zoeken</span>
+      <input
+        type="search"
+        placeholder="Zoek op titel of omschrijving..."
+        formControlName="query"
+        tmaAutofocus />
+    </label>
+
+    <label class="task-search__field">
+      <span>Status</span>
+      <select formControlName="status">
+        <option value="all">Alle</option>
+        <option value="open">Open</option>
+        <option value="completed">Afgerond</option>
+      </select>
+    </label>
+
+    <label class="task-search__field">
+      <span>Prioriteit</span>
+      <select formControlName="priority">
+        <option value="all">Alle</option>
+        <option value="low">Laag</option>
+        <option value="medium">Middel</option>
+        <option value="high">Hoog</option>
+      </select>
+    </label>
+
+    <label class="task-search__field">
+      <span>Deadline vóór</span>
+      <input type="date" formControlName="dueBefore" />
+    </label>
+  </div>
+
+  <div class="task-search__actions">
+    <button type="button" (click)="resetFilters()">Reset</button>
+  </div>
+</form>

@@ -4,6 +4,7 @@
       *ngFor="let task of tasks; trackBy: trackById"
       class="task-list__item"
       [task]="task"
+      [highlighted]="task | highlightTask: filters"
       (toggle)="onToggle($event)"
       (view)="onView($event)">
     </tma-task-item>

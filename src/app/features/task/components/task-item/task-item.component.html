@@ -1,5 +1,8 @@
 <ng-container *ngIf="task as taskData">
-  <div class="task-item__wrapper" [class.task-item__wrapper--done]="taskData.completed">
+  <div
+    class="task-item__wrapper"
+    [class.task-item__wrapper--done]="taskData.completed"
+    [class.task-item__wrapper--highlight]="highlighted">
     <input
       type="checkbox"
       class="task-item__mark"

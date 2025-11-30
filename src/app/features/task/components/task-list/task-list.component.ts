@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgForOf, NgIf } from '@angular/common';
 import { TaskItemComponent } from '../task-item';
-import { TaskModel } from '../../models';
+import { TaskFilterModel, TaskModel } from '../../models';
+import { HighlightTaskPipe } from '../../../../shared/pipes';
 
 @Component({
   selector: 'tma-task-list',
@@ -9,13 +10,15 @@ import { TaskModel } from '../../models';
   imports: [
     NgForOf,
     NgIf,
-    TaskItemComponent
+    TaskItemComponent,
+    HighlightTaskPipe
   ],
   templateUrl: './task-list.component.html',
   styleUrl: './task-list.component.scss'
 })
 export class TaskListComponent {
   @Input() tasks: TaskModel[] | null = [];
+  @Input() filters: TaskFilterModel | null = null;
   @Output() toggle = new EventEmitter<string>();
   @Output() view = new EventEmitter<string>();
 

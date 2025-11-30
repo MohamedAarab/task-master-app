@@ -11,6 +11,7 @@ import { TaskModel } from '../../models';
 })
 export class TaskItemComponent {
   @Input() task: TaskModel | null = null;
+  @Input() highlighted = false;
   @Output() toggle = new EventEmitter<string>();
   @Output() view = new EventEmitter<string>();
 
