@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AsyncPipe, NgIf } from '@angular/common';
-import { map, switchMap, tap } from 'rxjs';
+import { map, Subscription, switchMap, tap } from 'rxjs';
 import { TaskDetailComponent } from '../../components/task-detail/task-detail.component';
 import { TaskService } from '../../services';
 import { TaskModel } from "../../models";
@@ -18,10 +18,11 @@ import { TaskModel } from "../../models";
   templateUrl: './task-detail.page.html',
   styleUrl: './task-detail.page.scss'
 })
-export class TaskDetailPage {
+export class TaskDetailPage implements OnDestroy {
   private readonly _taskService: TaskService = inject(TaskService);
   private readonly _route: ActivatedRoute = inject(ActivatedRoute);
   private readonly _router: Router = inject(Router);
+  private readonly _subscriptions: Subscription = new Subscription();
 
   readonly task$ = this._route.paramMap.pipe(
     map(params => params.get('id')),
@@ -31,11 +32,15 @@ export class TaskDetailPage {
   );
 
   onToggle(taskId: string): void {
-    this._taskService.toggleCompleted(taskId);
+    this._subscriptions.add(
+      this._taskService.toggleCompleted(taskId).subscribe()
+    );
   }
 
   onSave(task: TaskModel): void {
-    this._taskService.updateTask(task.id, task);
+    this._subscriptions.add(
+      this._taskService.updateTask(task.id, task).subscribe()
+    )
   }
 
   private _ensureSelection(id: string | null): void {
@@ -49,19 +54,25 @@ export class TaskDetailPage {
     }
 
     if (id === 'new') {
-      const fresh = this._taskService.upsertTask({
+      const upsertTaskSub = this._taskService.upsertTask({
         title: 'Nieuwe taak',
         description: '',
         priority: 'medium',
         dueDate: new Date().toISOString(),
         createdAt: new Date().toISOString(),
         completed: false,
+      }).subscribe(fresh => {
+        this._taskService.selectTask(fresh.id);
+        this._router.navigate(['taken', fresh.id], { replaceUrl: true });
       });
-      this._taskService.selectTask(fresh.id);
-      this._router.navigate(['taken', fresh.id], { replaceUrl: true });
+      this._subscriptions.add(upsertTaskSub);
       return;
     }
 
     this._taskService.selectTask(id);
+  }
+
+  ngOnDestroy() {
+    this._subscriptions.unsubscribe();
   }
 }

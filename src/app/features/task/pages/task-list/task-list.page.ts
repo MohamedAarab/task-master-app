@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
-import { BehaviorSubject, combineLatest, map } from 'rxjs';
+import { BehaviorSubject, combineLatest, map, Subscription } from 'rxjs';
 import { TaskListComponent, TaskSearchComponent } from '../../components';
 import { TaskService } from '../../services';
 import { TaskFilterModel } from '../../models';
@@ -18,9 +18,10 @@ import { TaskFilterModel } from '../../models';
   templateUrl: './task-list.page.html',
   styleUrl: './task-list.page.scss'
 })
-export class TaskListPage {
+export class TaskListPage implements OnDestroy {
   private readonly _taskService: TaskService = inject(TaskService);
   private readonly _router: Router = inject(Router);
+  private readonly _subscriptions: Subscription = new Subscription();
 
   private readonly _filter$ = new BehaviorSubject<TaskFilterModel>({
     query: '',
@@ -54,7 +55,9 @@ export class TaskListPage {
   );
 
   onToggle(taskId: string): void {
-    this._taskService.toggleCompleted(taskId);
+    this._subscriptions.add(
+      this._taskService.toggleCompleted(taskId).subscribe()
+    );
   }
 
   onView(taskId: string): void {
@@ -64,5 +67,9 @@ export class TaskListPage {
 
   onFilterChange(filter: TaskFilterModel): void {
     this._filter$.next(filter);
+  }
+
+  ngOnDestroy() {
+    this._subscriptions.unsubscribe();
   }
 }
