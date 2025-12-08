@@ -1,13 +1,13 @@
-import { AfterViewInit, Directive, ElementRef } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, inject } from '@angular/core';
 
 @Directive({
   selector: '[tmaAutofocus]',
   standalone: true,
 })
 export class AutofocusDirective implements AfterViewInit {
-  constructor(private readonly elementRef: ElementRef<HTMLElement>) {}
+  private readonly _elementRef: ElementRef<HTMLElement> = inject(ElementRef<HTMLElement>);
 
   ngAfterViewInit(): void {
-    queueMicrotask(() => this.elementRef.nativeElement.focus());
+    queueMicrotask(() => this._elementRef.nativeElement.focus());
   }
 }

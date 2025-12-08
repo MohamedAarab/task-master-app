@@ -1,6 +1,6 @@
 import { Component, EventEmitter, inject, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 import { TaskFilterModel } from '../../models';
 import { AutofocusDirective } from '../../../../shared/directives';
 
@@ -16,6 +16,7 @@ export class TaskSearchComponent implements OnInit, OnDestroy {
   @Output() filterChange = new EventEmitter<TaskFilterModel>();
 
   private readonly _formBuilder: FormBuilder = inject(FormBuilder);
+  private readonly _subscriptions: Subscription = new Subscription();
 
   // Form model voor zoekopdracht + filters; defaults tonen alle taken.
   readonly form = this._formBuilder.nonNullable.group({
@@ -25,21 +26,18 @@ export class TaskSearchComponent implements OnInit, OnDestroy {
     dueBefore: [''],
   });
 
-  private readonly destroy$ = new Subject<void>();
 
   ngOnInit(): void {
     // Push elke wijziging door naar de parent zodat filteren reactief blijft.
-    this.form.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(values => this.filterChange.emit(values as TaskFilterModel));
+    this._subscriptions.add(this.form.valueChanges
+      .subscribe(values => this.filterChange.emit(values as TaskFilterModel)));
 
     // Initiale emit zodat er direct gefilterd kan worden.
     this.filterChange.emit(this.form.getRawValue() as TaskFilterModel);
   }
 
   ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+    this._subscriptions.unsubscribe();
   }
 
   resetFilters(): void {
